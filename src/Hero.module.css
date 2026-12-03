@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600&display=swap');
+
+.hero{--accent:#D41514;--muted:rgba(205,203,202,.55);--g:clamp(16px,2.6vw,48px);
+  /* tune these two if the name or portrait feel too big/small */
+  --name-size:min(30vw,46vh);--portrait-h:min(74vh,105vw);
+  --display:'Anton',Impact,sans-serif;
+  position:relative;display:flex;flex-direction:column;min-height:100svh;overflow:hidden;
+  background:#080808;color:#CDCBCA;font-family:'Onest',system-ui,sans-serif}
+
+.nav{position:absolute;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:24px var(--g)}
+.logo{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.badge{display:grid;place-items:center;width:40px;height:40px;border-radius:999px;border:1px solid rgba(205,203,202,.22);font-weight:600;font-size:14px}
+.logo em{display:none;font:500 13px/1 'Onest',sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.links{display:none;list-style:none;gap:40px;margin:0;padding:0}
+.links a{position:relative;color:var(--muted);text-decoration:none;font:500 13px/1 'Onest',sans-serif;text-transform:uppercase;letter-spacing:.18em;transition:color .3s}
+.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--accent);transition:width .3s}
+.links a:hover{color:#CDCBCA}.links a:hover::after{width:100%}
+@media (min-width:640px){.logo em{display:block}}
+@media (min-width:768px){.links{display:flex}}
+
+.top{position:relative;z-index:30;display:flex;flex-direction:column;gap:32px;padding:clamp(96px,11vh,130px) var(--g) 0}
+@media (min-width:640px){.top{flex-direction:row;align-items:flex-start;justify-content:space-between}}
+.roles{margin:0;font:400 clamp(26px,3.2vw,52px)/1.05 var(--display);text-transform:uppercase;letter-spacing:-.01em}
+.line{display:block;overflow:hidden}
+.word{display:block}
+.desc{margin:0;max-width:26rem;font-size:17px;line-height:1.6;color:var(--muted)}
+@media (min-width:640px){.desc{text-align:right}}
+
+/* portrait cut-out sits in front of the name and bleeds off the bottom */
+.portrait{position:absolute;z-index:20;bottom:0;left:50%;transform:translateX(-50%);height:var(--portrait-h);aspect-ratio:1;pointer-events:none}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom;
+  -webkit-mask-image:url(/portrait-mask.jpg);mask-image:url(/portrait-mask.jpg);-webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mask-mode:luminance;-webkit-mask-source-type:luminance}
+.fade{position:absolute;left:0;right:0;bottom:0;z-index:20;height:26vh;background:linear-gradient(to bottom,transparent,#080808);pointer-events:none}
+
+/* no z-index/transform here: each line stacks on its own (line 1 behind the portrait, line 2 in front) */
+.name{position:absolute;left:0;right:0;bottom:calc(var(--name-size) * .05);margin:0;display:flex;flex-direction:column;align-items:center;
+  font:400 var(--name-size)/.78 var(--display);text-transform:uppercase;letter-spacing:-.01em;color:var(--accent)}
+.nameLine{position:relative;z-index:10;display:block;white-space:nowrap}
+.nameLine:last-child{z-index:25}
+.letter{display:inline-block}
+
+.cue{position:absolute;z-index:30;left:var(--g);bottom:32px;display:flex;align-items:center;gap:12px;font:500 13px/1.2 'Onest',sans-serif;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.cue::before{content:"";width:40px;height:1px;background:var(--accent)}
+
+/* hidden-until-revealed only when it will be undone: complete without JS or with reduced motion */
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
+  .letter,.word{transform:translateY(105%);opacity:0}
+  .desc,.cue{opacity:0;transform:translateY(16px)}
+  .go .letter{animation:up .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(300ms + var(--d,0ms) + var(--i) * 52ms)}
+  .go .word{animation:up .76s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(500ms + var(--i) * 80ms)}
+  .go .desc{animation:up .52s cubic-bezier(.16,1,.3,1) both;animation-delay:900ms}
+  .go .cue{animation:up .6s cubic-bezier(.16,1,.3,1) both;animation-delay:1500ms}
+}
+@keyframes up{to{transform:none;opacity:1}}
